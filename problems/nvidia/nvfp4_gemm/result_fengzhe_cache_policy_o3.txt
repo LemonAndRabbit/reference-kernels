@@ -1,0 +1,25 @@
+Cleaning cutedsl compilation cache at /tmp/zye327/cutlass_python_cache
+benchmark-count: 3
+benchmark.0.spec: m: 128; n: 7168; k: 16384; l: 1; seed: 1111
+benchmark.0.runs: 53
+benchmark.0.mean: 19258.590216906567
+benchmark.0.std: 139.79158632386876
+benchmark.0.err: 19.201851132728457
+benchmark.0.best: 19066.879749298096
+benchmark.0.worst: 20011.520385742188
+benchmark.1.spec: m: 128; n: 4096; k: 7168; l: 1; seed: 1111
+benchmark.1.runs: 19
+benchmark.1.mean: 10358.501045327437
+benchmark.1.std: 43.53793315441379
+benchmark.1.err: 9.988286885827302
+benchmark.1.best: 10301.439762115479
+benchmark.1.worst: 10465.919971466064
+benchmark.2.spec: m: 128; n: 7168; k: 2048; l: 1; seed: 1111
+benchmark.2.runs: 5
+benchmark.2.mean: 8246.400117874146
+benchmark.2.std: 17.597181306012533
+benchmark.2.err: 7.86969872252651
+benchmark.2.best: 8215.0399684906
+benchmark.2.worst: 8256.000280380249
+geomean: 11804.889781189848
+check: pass

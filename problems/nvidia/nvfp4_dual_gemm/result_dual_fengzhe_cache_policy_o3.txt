@@ -1,0 +1,31 @@
+benchmark-count: 4
+benchmark.0.spec: m: 256; n: 4096; k: 7168; l: 1; seed: 1111
+benchmark.0.runs: 31
+benchmark.0.mean: 18165.80126362462
+benchmark.0.std: 98.89431615148085
+benchmark.0.err: 17.761943521118084
+benchmark.0.best: 18001.919984817505
+benchmark.0.worst: 18534.400463104248
+benchmark.1.spec: m: 512; n: 4096; k: 7168; l: 1; seed: 1111
+benchmark.1.runs: 8
+benchmark.1.mean: 23525.68030357361
+benchmark.1.std: 61.395063040520824
+benchmark.1.err: 21.706432703663925
+benchmark.1.best: 23451.519012451172
+benchmark.1.worst: 23613.440990447998
+benchmark.2.spec: m: 256; n: 3072; k: 4096; l: 1; seed: 1111
+benchmark.2.runs: 4
+benchmark.2.mean: 14398.720264434814
+benchmark.2.std: 0.5226834582784043
+benchmark.2.err: 0.2613417291392022
+benchmark.2.best: 14398.080110549927
+benchmark.2.worst: 14399.360418319702
+benchmark.3.spec: m: 512; n: 3072; k: 7168; l: 1; seed: 1111
+benchmark.3.runs: 4
+benchmark.3.mean: 22599.35975074768
+benchmark.3.std: 19.41517208094585
+benchmark.3.err: 9.707586040472926
+benchmark.3.best: 22589.44034576416
+benchmark.3.worst: 22628.47900390625
+geomean: 19310.97470162236
+check: pass

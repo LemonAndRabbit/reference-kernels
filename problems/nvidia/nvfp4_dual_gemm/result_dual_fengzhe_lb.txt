@@ -1,0 +1,30 @@
+benchmark-count: 4
+benchmark.0.spec: m: 256; n: 4096; k: 7168; l: 1; seed: 1111
+benchmark.0.runs: 38
+benchmark.0.mean: 18035.132477157993
+benchmark.0.std: 111.11628594217112
+benchmark.0.err: 18.025441816311172
+benchmark.0.best: 17841.919660568237
+benchmark.0.worst: 18535.03942489624
+benchmark.1.spec: m: 512; n: 4096; k: 7168; l: 1; seed: 1111
+benchmark.1.runs: 19
+benchmark.1.mean: 23927.073729665655
+benchmark.1.std: 101.57849972987685
+benchmark.1.err: 23.303706061000355
+benchmark.1.best: 23776.64089202881
+benchmark.1.worst: 24144.001007080078
+benchmark.2.spec: m: 256; n: 3072; k: 4096; l: 1; seed: 1111
+benchmark.2.runs: 3
+benchmark.2.mean: 14385.066827138266
+benchmark.2.std: 23.09627554923936
+benchmark.2.err: 13.334640905631115
+benchmark.2.best: 14358.400106430054
+benchmark.2.worst: 14398.720264434814
+benchmark.3.spec: m: 512; n: 3072; k: 7168; l: 1; seed: 1111
+benchmark.3.runs: 4
+benchmark.3.mean: 22723.039984703064
+benchmark.3.std: 37.9508018182805
+benchmark.3.err: 18.97540090914025
+benchmark.3.best: 22673.280239105225
+benchmark.3.worst: 22753.920555114746
+check: pass

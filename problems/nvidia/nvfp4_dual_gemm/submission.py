@@ -15,6 +15,11 @@ import cutlass.utils.blackwell_helpers as sm100_utils
 import cutlass.utils.blockscaled_layout as blockscaled_utils
 from cutlass.cute.runtime import make_ptr
 
+# TMA cache eviction policy constants
+_TMA_CACHE_EVICT_NORMAL = 0x1000000000000000
+_TMA_CACHE_EVICT_FIRST = 0x12F0000000000000
+_TMA_CACHE_EVICT_LAST = 0x14F0000000000000
+
 # -----------------------------------------------------------------------------
 # Problem constants
 # -----------------------------------------------------------------------------
@@ -819,48 +824,108 @@ class Sm100BlockScaledPersistentDualGemmKernel:
                     bar = ab_pipeline.producer_get_barrier(ab_producer_state)
 
                     # TMA load A/B1/B2/SFA/SFB1/SFB2
-                    cute.copy(
-                        tma_atom_a,
-                        tAgA_slice[(None, ab_producer_state.count)],
-                        tAsA[(None, ab_producer_state.index)],
-                        tma_bar_ptr=bar,
-                        mcast_mask=a_full_mcast_mask,
-                    )
-                    cute.copy(
-                        tma_atom_b1,
-                        tBgB1_slice[(None, ab_producer_state.count)],
-                        tBsB1[(None, ab_producer_state.index)],
-                        tma_bar_ptr=bar,
-                        mcast_mask=b_full_mcast_mask,
-                    )
-                    cute.copy(
-                        tma_atom_b2,
-                        tBgB2_slice[(None, ab_producer_state.count)],
-                        tBsB2[(None, ab_producer_state.index)],
-                        tma_bar_ptr=bar,
-                        mcast_mask=b_full_mcast_mask,
-                    )
-                    cute.copy(
-                        tma_atom_sfa,
-                        tAgSFA_slice[(None, ab_producer_state.count)],
-                        tAsSFA[(None, ab_producer_state.index)],
-                        tma_bar_ptr=bar,
-                        mcast_mask=sfa_full_mcast_mask,
-                    )
-                    cute.copy(
-                        tma_atom_sfb1,
-                        tBgSFB1_slice[(None, ab_producer_state.count)],
-                        tBsSFB1[(None, ab_producer_state.index)],
-                        tma_bar_ptr=bar,
-                        mcast_mask=sfb_full_mcast_mask,
-                    )
-                    cute.copy(
-                        tma_atom_sfb2,
-                        tBgSFB2_slice[(None, ab_producer_state.count)],
-                        tBsSFB2[(None, ab_producer_state.index)],
-                        tma_bar_ptr=bar,
-                        mcast_mask=sfb_full_mcast_mask,
-                    )
+                    try:
+                        cute.copy(
+                            tma_atom_a,
+                            tAgA_slice[(None, ab_producer_state.count)],
+                            tAsA[(None, ab_producer_state.index)],
+                            tma_bar_ptr=bar,
+                            mcast_mask=a_full_mcast_mask,
+                            cache_policy=cutlass.Int64(cutlass.Int64(_TMA_CACHE_EVICT_FIRST).ir_value()),
+                        )
+                    except TypeError:
+                        cute.copy(
+                            tma_atom_a,
+                            tAgA_slice[(None, ab_producer_state.count)],
+                            tAsA[(None, ab_producer_state.index)],
+                            tma_bar_ptr=bar,
+                            mcast_mask=a_full_mcast_mask,
+                        )
+                    try:
+                        cute.copy(
+                            tma_atom_b1,
+                            tBgB1_slice[(None, ab_producer_state.count)],
+                            tBsB1[(None, ab_producer_state.index)],
+                            tma_bar_ptr=bar,
+                            mcast_mask=b_full_mcast_mask,
+                            cache_policy=cutlass.Int64(cutlass.Int64(_TMA_CACHE_EVICT_FIRST).ir_value()),
+                        )
+                    except TypeError:
+                        cute.copy(
+                            tma_atom_b1,
+                            tBgB1_slice[(None, ab_producer_state.count)],
+                            tBsB1[(None, ab_producer_state.index)],
+                            tma_bar_ptr=bar,
+                            mcast_mask=b_full_mcast_mask,
+                        )
+                    try:
+                        cute.copy(
+                            tma_atom_b2,
+                            tBgB2_slice[(None, ab_producer_state.count)],
+                            tBsB2[(None, ab_producer_state.index)],
+                            tma_bar_ptr=bar,
+                            mcast_mask=b_full_mcast_mask,
+                            cache_policy=cutlass.Int64(cutlass.Int64(_TMA_CACHE_EVICT_FIRST).ir_value()),
+                        )
+                    except TypeError:
+                        cute.copy(
+                            tma_atom_b2,
+                            tBgB2_slice[(None, ab_producer_state.count)],
+                            tBsB2[(None, ab_producer_state.index)],
+                            tma_bar_ptr=bar,
+                            mcast_mask=b_full_mcast_mask,
+                        )
+                    try:
+                        cute.copy(
+                            tma_atom_sfa,
+                            tAgSFA_slice[(None, ab_producer_state.count)],
+                            tAsSFA[(None, ab_producer_state.index)],
+                            tma_bar_ptr=bar,
+                            mcast_mask=sfa_full_mcast_mask,
+                            cache_policy=cutlass.Int64(cutlass.Int64(_TMA_CACHE_EVICT_FIRST).ir_value()),
+                        )
+                    except TypeError:
+                        cute.copy(
+                            tma_atom_sfa,
+                            tAgSFA_slice[(None, ab_producer_state.count)],
+                            tAsSFA[(None, ab_producer_state.index)],
+                            tma_bar_ptr=bar,
+                            mcast_mask=sfa_full_mcast_mask,
+                        )
+                    try:
+                        cute.copy(
+                            tma_atom_sfb1,
+                            tBgSFB1_slice[(None, ab_producer_state.count)],
+                            tBsSFB1[(None, ab_producer_state.index)],
+                            tma_bar_ptr=bar,
+                            mcast_mask=sfb_full_mcast_mask,
+                            cache_policy=cutlass.Int64(cutlass.Int64(_TMA_CACHE_EVICT_FIRST).ir_value()),
+                        )
+                    except TypeError:
+                        cute.copy(
+                            tma_atom_sfb1,
+                            tBgSFB1_slice[(None, ab_producer_state.count)],
+                            tBsSFB1[(None, ab_producer_state.index)],
+                            tma_bar_ptr=bar,
+                            mcast_mask=sfb_full_mcast_mask,
+                        )
+                    try:
+                        cute.copy(
+                            tma_atom_sfb2,
+                            tBgSFB2_slice[(None, ab_producer_state.count)],
+                            tBsSFB2[(None, ab_producer_state.index)],
+                            tma_bar_ptr=bar,
+                            mcast_mask=sfb_full_mcast_mask,
+                            cache_policy=cutlass.Int64(cutlass.Int64(_TMA_CACHE_EVICT_FIRST).ir_value()),
+                        )
+                    except TypeError:
+                        cute.copy(
+                            tma_atom_sfb2,
+                            tBgSFB2_slice[(None, ab_producer_state.count)],
+                            tBsSFB2[(None, ab_producer_state.index)],
+                            tma_bar_ptr=bar,
+                            mcast_mask=sfb_full_mcast_mask,
+                        )
 
                     # Prefetch: rolling prefetch for next tiles
                     if self.prefetch_enabled:
@@ -1203,11 +1268,19 @@ class Sm100BlockScaledPersistentDualGemmKernel:
 
                     # TMA store to GMEM (one warp)
                     if warp_idx == self.epilog_warp_id[0]:
-                        cute.copy(
-                            tma_atom_c,
-                            bSG_sC[(None, c_buffer)],
-                            bSG_gC[(None, real_subtile_idx)],
-                        )
+                        try:
+                            cute.copy(
+                                tma_atom_c,
+                                bSG_sC[(None, c_buffer)],
+                                bSG_gC[(None, real_subtile_idx)],
+                                cache_policy=cutlass.Int64(cutlass.Int64(_TMA_CACHE_EVICT_FIRST).ir_value()),
+                            )
+                        except TypeError:
+                            cute.copy(
+                                tma_atom_c,
+                                bSG_sC[(None, c_buffer)],
+                                bSG_gC[(None, real_subtile_idx)],
+                            )
                         c_pipeline.producer_commit()
                         c_pipeline.producer_acquire()
                     self.epilog_sync_barrier.arrive_and_wait()
