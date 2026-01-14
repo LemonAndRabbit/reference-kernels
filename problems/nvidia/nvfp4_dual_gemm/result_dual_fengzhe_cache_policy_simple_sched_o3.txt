@@ -1,0 +1,32 @@
+Cleaning cutedsl compilation cache at /tmp/zye327/cutlass_python_cache
+benchmark-count: 4
+benchmark.0.spec: m: 256; n: 4096; k: 7168; l: 1; seed: 1111
+benchmark.0.runs: 64
+benchmark.0.mean: 16570.999938994646
+benchmark.0.std: 130.6447423850286
+benchmark.0.err: 16.330592798128574
+benchmark.0.best: 16483.19959640503
+benchmark.0.worst: 17552.640438079834
+benchmark.1.spec: m: 512; n: 4096; k: 7168; l: 1; seed: 1111
+benchmark.1.runs: 4
+benchmark.1.mean: 22671.039700508118
+benchmark.1.std: 1.107861427257725
+benchmark.1.err: 0.5539307136288625
+benchmark.1.best: 22670.08066177368
+benchmark.1.worst: 22672.63889312744
+benchmark.2.spec: m: 256; n: 3072; k: 4096; l: 1; seed: 1111
+benchmark.2.runs: 55
+benchmark.2.mean: 12974.266117269342
+benchmark.2.std: 94.66710753833975
+benchmark.2.err: 12.764910176428321
+benchmark.2.best: 12759.679555892944
+benchmark.2.worst: 13211.519718170166
+benchmark.3.spec: m: 512; n: 3072; k: 7168; l: 1; seed: 1111
+benchmark.3.runs: 4
+benchmark.3.mean: 22589.759826660156
+benchmark.3.std: 1.6099134006814249
+benchmark.3.err: 0.8049567003407124
+benchmark.3.best: 22587.521076202393
+benchmark.3.worst: 22591.359615325928
+geomean: 18216.026192471832
+check: pass
