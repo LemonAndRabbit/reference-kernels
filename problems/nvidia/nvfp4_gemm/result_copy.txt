@@ -1,0 +1,24 @@
+benchmark-count: 3
+benchmark.0.spec: m: 128; n: 7168; k: 16384; l: 1; seed: 1111
+benchmark.0.runs: 45
+benchmark.0.mean: 20404.067569308812
+benchmark.0.std: 134.28235529364366
+benchmark.0.err: 20.017631641024398
+benchmark.0.best: 20216.31956100464
+benchmark.0.worst: 20993.2804107666
+benchmark.1.spec: m: 128; n: 4096; k: 7168; l: 1; seed: 1111
+benchmark.1.runs: 42
+benchmark.1.mean: 10803.900928724379
+benchmark.1.std: 69.00620275796203
+benchmark.1.err: 10.647888253716888
+benchmark.1.best: 10669.440031051636
+benchmark.1.worst: 10959.359407424927
+benchmark.2.spec: m: 128; n: 7168; k: 2048; l: 1; seed: 1111
+benchmark.2.runs: 4
+benchmark.2.mean: 8254.880011081696
+benchmark.2.std: 0.960230827331543
+benchmark.2.err: 0.4801154136657715
+benchmark.2.best: 8254.079818725586
+benchmark.2.worst: 8256.000280380249
+geomean: 12208.698545399491
+check: pass
